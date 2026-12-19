@@ -313,3 +313,49 @@ html{scroll-padding-top:calc(var(--header-height) + 20px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.site-header,.site-header.is-scrolled,.page-index .site-header,.page-index .site-header.is-scrolled{background:#101010}}
 @media(prefers-reduced-transparency:reduce){.site-header,.site-header.is-scrolled,.page-index .site-header,.page-index .site-header.is-scrolled{background:#101010;backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.reveal,.hero-copy,.project-art,.hardware,.orbit{animation:none!important;transition:none!important;opacity:1}.button,.menu-icon i{transition:none}}
+
+
+/* Raydin product layout; intentionally scoped away from the homepage hero. */
+.rd-product-hero,.rd-home-feature,.rd-product-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;color:#fff}
+.rd-product-hero{padding-top:clamp(130px,15vw,190px);padding-bottom:64px}
+.rd-product-copy h1{font-size:clamp(68px,12vw,150px);line-height:.9;margin:18px 0 24px}
+.rd-product-copy .lede,.rd-product-section p,.rd-home-copy p{color:#ccc}
+.rd-product-copy .eyebrow,.rd-product-section .eyebrow{color:#ddd}
+.rd-back{display:inline-block;color:#ddd;text-decoration:underline;text-underline-offset:.24em}
+.rd-product-copy>.rd-back{margin-bottom:28px}
+.rd-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.rd-product-figure{margin:0;background:#0d0d0d;border:1px solid #4a4a4a}
+.rd-product-figure svg{display:block;width:100%;height:auto}
+.rd-product-figure figcaption{padding:12px 16px;border-top:1px solid #4a4a4a;color:#ccc;font-size:.875rem}
+.rd-product-nav{border-block:1px solid #444;background:#0c0c0c}
+.rd-product-nav>.wrap{display:flex;gap:clamp(12px,4vw,46px);flex-wrap:wrap}
+.rd-product-nav a{padding:14px 0;color:#f4f4f4;text-decoration:underline;text-underline-offset:.25em}
+.rd-product-section{padding-block:clamp(42px,8vw,95px);border-bottom:1px solid #444;align-items:start}
+.rd-product-section h2{margin-top:10px;font-size:clamp(34px,4vw,58px)}
+.rd-feature-list>div+div{margin-top:18px;padding-top:18px;border-top:1px solid #444}
+.rd-feature-list h3,.rd-product-section .reading h2{margin-bottom:8px;font-size:clamp(22px,2.2vw,30px)}
+.rd-product-section .reading{max-width:none;margin:0}
+.rd-product-section .reading+p{margin-top:18px}
+.rd-home-feature{border:1px solid #444;background:#0d0d0d;gap:0}
+.rd-home-art .project-art{min-height:300px;margin:0;filter:grayscale(1)}
+.rd-home-copy{padding:clamp(24px,5vw,66px)}
+.rd-home-copy h3{font-size:clamp(48px,8vw,100px);margin:14px 0}
+.rd-home-copy .button{margin:22px 14px 12px 0}
+.rd-home-projects{margin-top:40px}
+.rd-home-projects>h3{margin-bottom:18px}
+.rd-home-projects .update-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rd-home-projects .project-art{filter:grayscale(1)}
+.rd-home-copy .button-solid,.rd-product-copy .button-solid{background:#fff;color:#000;border-color:#fff}
+.rd-product-copy .button:not(.button-solid){color:#fff;border-color:#888;background:#0f0f0f}
+@media(max-width:760px){.rd-product-hero,.rd-home-feature,.rd-product-section,.rd-home-projects .update-list{grid-template-columns:minmax(0,1fr)}.rd-product-hero{padding-bottom:34px}.rd-home-art .project-art{min-height:215px}.rd-product-section,.rd-product-hero{gap:24px}}
+
+/* Apply the same editorial rhythm across the public tabs, without retheming the globe hero. */
+:is(.page-about,.page-projects,.page-services,.page-wiki,.page-community,.page-socials,.page-atlas,.page-project-oma-x,.page-project-fcv1,.page-project-cosmo-can) {
+  --bg:#000;--surface:#111;--line:#414141;--text:#f4f4f4;--muted:#c6c6c6;--accent:#fff;--warm:#eee;--steel:#595959;
+}
+.rd-tab-nav{margin-top:20px}
+.rd-tab-nav + .section,.rd-tab-nav + .wrap{padding-top:clamp(32px,6vw,72px)}
+.rd-atlas-mark img{width:min(85%,310px);height:auto;display:block;margin:28px auto;image-rendering:pixelated;filter:grayscale(1)}
+.rd-atlas-mark figcaption{text-align:center}
+:is(.page-about,.page-projects,.page-services,.page-wiki,.page-community,.page-socials) .page-heading h1{text-wrap:balance}
+.rd-product-section,.rd-product-nav,.rd-tab-nav{scroll-margin-top:0}
